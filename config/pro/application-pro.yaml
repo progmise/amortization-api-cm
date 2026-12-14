@@ -1,8 +1,13 @@
-# Env vars for the 'pro' environment — flat KEY: value pairs only.
-# Every key must also exist in every other env file (CI enforces parity).
-# NEVER put secrets here (keys ending _PASSWORD/_SECRET/_TOKEN/PRIVATE_KEY
-# fail CI) — those belong in the platform credential store.
+# amortization-api env vars (pro) — flat KEY: value pairs only; parity across envs.
+# Secrets live in progmise/amortization-api-secrets — never here.
+# TODO before first deploy: DB_URL, DB_USERNAME and REDIS_HOST are placeholders —
+# fill with the environment's real values.
+# NOTE: amortization-api has no infra ids in the loans OAM yet — these files
+# become effective once amortization-api-pre/pro are declared there.
 
-EXAMPLE_ENDPOINT: https://api.example.com/v1
-EXAMPLE_TTL_SECONDS: "3600"
-EXAMPLE_FEATURE_FLAG: "false"
+DB_URL: jdbc:postgresql://<supabase-host>:5432/postgres
+DB_USERNAME: postgres
+REDIS_HOST: <upstash-endpoint>
+REDIS_PORT: "6379"
+REDIS_SSL: "true"
+CACHE_SCHEDULES_TTL: "300"
